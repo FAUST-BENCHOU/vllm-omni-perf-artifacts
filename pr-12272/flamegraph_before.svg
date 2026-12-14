@@ -1,37 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="216" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
-<rect width="100%" height="100%" fill="#fafafa"/>
-<text x="16" y="28" font-size="18" font-weight="700" fill="#111">BEFORE — enforce_eager (regional compile inactive / mostly eager)</text>
-<text x="16" y="50" font-size="12" fill="#555">Qwen-Image · MI300X · TORCH_SDPA · wall median 9.91s · width ∝ time</text>
-<rect x="16" y="70" width="1168" height="28" fill="#2b2b2b" rx="2"/>
-<text x="24" y="88" font-size="12" fill="#fff">e2e wall 9.91s</text>
-<rect x="16.00" y="102" width="688.31" height="28" fill="#c44e52" stroke="#fff" stroke-width="1" rx="1"><title>CPU / launch / sync overhead: 5.839s (58.9%)</title></rect>
-<text x="22.00" y="120" font-size="11" fill="#111">CPU / launch / sync overhead</text>
-<rect x="704.31" y="102" width="115.24" height="28" fill="#e45756" stroke="#fff" stroke-width="1" rx="1"><title>Fragmented elementwise: 0.978s (9.9%)</title></rect>
-<text x="710.31" y="120" font-size="11" fill="#111">Fragmented elementwise</text>
-<rect x="819.56" y="102" width="240.94" height="28" fill="#4c78a8" stroke="#fff" stroke-width="1" rx="1"><title>GEMM (hipBLASLt): 2.044s (20.6%)</title></rect>
-<text x="825.56" y="120" font-size="11" fill="#111">GEMM (hipBLASLt)</text>
-<rect x="1060.50" y="102" width="88.17" height="28" fill="#f58518" stroke="#fff" stroke-width="1" rx="1"><title>Attention (aiter FMHA): 0.748s (7.5%)</title></rect>
-<text x="1066.50" y="120" font-size="11" fill="#111">Attention (aiter FMHA)</text>
-<rect x="1148.67" y="102" width="7.84" height="28" fill="#72b7b2" stroke="#fff" stroke-width="1" rx="1"><title>Skinny GEMM: 0.067s (0.7%)</title></rect>
-<rect x="1156.51" y="102" width="16.45" height="28" fill="#ff9da6" stroke="#fff" stroke-width="1" rx="1"><title>Concat: 0.140s (1.4%)</title></rect>
-<rect x="1172.96" y="102" width="7.59" height="28" fill="#9d755d" stroke="#fff" stroke-width="1" rx="1"><title>RoPE / transpose: 0.064s (0.6%)</title></rect>
-<rect x="1180.54" y="102" width="3.30" height="28" fill="#7f7f7f" stroke="#fff" stroke-width="1" rx="1"><title>Other CUDA: 0.028s (0.3%)</title></rect>
-<rect x="14.00" y="100" width="692.31" height="32" fill="none" stroke="#d62728" stroke-width="3" rx="2"/>
-<line x1="360.16" y1="132" x2="360.16" y2="156" stroke="#d62728" stroke-width="1.5"/>
-<rect x="150.16" y="156" width="420" height="44" fill="#fff5f5" stroke="#d62728" stroke-width="1.5" rx="4"/>
-<text x="360.16" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#d62728">Core waste: eager dispatch overhead</text>
-<text x="360.16" y="190" text-anchor="middle" font-size="11" fill="#333">5.84s (59% of wall) — hooks burned Dynamo recompile_limit</text>
-<rect x="702.31" y="100" width="119.24" height="32" fill="none" stroke="#d62728" stroke-width="3" rx="2"/>
-<line x1="761.94" y1="132" x2="761.94" y2="156" stroke="#d62728" stroke-width="1.5"/>
-<rect x="581.94" y="156" width="360" height="44" fill="#fff5f5" stroke="#d62728" stroke-width="1.5" rx="4"/>
-<text x="761.94" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#d62728">Unfused elementwise</text>
-<text x="761.94" y="190" text-anchor="middle" font-size="11" fill="#333">0.98s fragmented kernels (LN/GELU epilogue not fused)</text>
-<rect x="16" y="188" width="12" height="12" fill="#c44e52"/>
-<text x="32" y="198" font-size="10" fill="#333">CPU / launch / sync overhead</text>
-<rect x="248" y="188" width="12" height="12" fill="#e45756"/>
-<text x="264" y="198" font-size="10" fill="#333">Fragmented elementwise</text>
-<rect x="438" y="188" width="12" height="12" fill="#4c78a8"/>
-<text x="454" y="198" font-size="10" fill="#333">GEMM (hipBLASLt)</text>
-<rect x="586" y="188" width="12" height="12" fill="#f58518"/>
-<text x="602" y="198" font-size="10" fill="#333">Attention (aiter FMHA)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="440" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28" y="34" font-size="22" font-weight="700" fill="#111827">BEFORE — enforce_eager (regional compile inactive / mostly eager)</text>
+<text x="28" y="58" font-size="14" fill="#4b5563">Qwen-Image · MI300X · TORCH_SDPA · wall median 9.91s · bar width proportional to time</text>
+<rect x="28" y="88" width="1544" height="42" fill="#1f2937" rx="3"/>
+<text x="42" y="115" font-size="15" font-weight="600" fill="#ffffff">e2e wall 9.91s</text>
+<rect x="28.00" y="138" width="909.89" height="42" fill="#dc2626" stroke="#ffffff" stroke-width="2" rx="2"><title>CPU / launch / sync overhead: 5.839s (58.9%)</title></rect>
+<text x="482.95" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">CPU overhead</text>
+<rect x="937.89" y="138" width="152.34" height="42" fill="#e11d48" stroke="#ffffff" stroke-width="2" rx="2"><title>Fragmented elementwise: 0.978s (9.9%)</title></rect>
+<rect x="1090.24" y="138" width="318.51" height="42" fill="#2563eb" stroke="#ffffff" stroke-width="2" rx="2"><title>GEMM (hipBLASLt): 2.044s (20.6%)</title></rect>
+<text x="1249.49" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">GEMM</text>
+<rect x="1408.75" y="138" width="116.55" height="42" fill="#ea580c" stroke="#ffffff" stroke-width="2" rx="2"><title>Attention (aiter FMHA): 0.748s (7.5%)</title></rect>
+<rect x="1525.30" y="138" width="10.36" height="42" fill="#0891b2" stroke="#ffffff" stroke-width="2" rx="2"><title>Skinny GEMM: 0.067s (0.7%)</title></rect>
+<rect x="1535.66" y="138" width="21.74" height="42" fill="#db2777" stroke="#ffffff" stroke-width="2" rx="2"><title>Concat: 0.140s (1.4%)</title></rect>
+<rect x="1557.40" y="138" width="10.03" height="42" fill="#a16207" stroke="#ffffff" stroke-width="2" rx="2"><title>RoPE / transpose: 0.064s (0.6%)</title></rect>
+<rect x="1567.43" y="138" width="4.36" height="42" fill="#4b5563" stroke="#ffffff" stroke-width="2" rx="2"><title>Other CUDA: 0.028s (0.3%)</title></rect>
+<rect x="25.00" y="135" width="915.89" height="48" fill="none" stroke="#b91c1c" stroke-width="3.5" rx="3"/>
+<rect x="934.89" y="135" width="158.34" height="48" fill="none" stroke="#b91c1c" stroke-width="3.5" rx="3"/>
+<line x1="482.95" y1="183" x2="482.95" y2="206" stroke="#b91c1c" stroke-width="2"/>
+<rect x="222.95" y="208" width="520" height="70" fill="#fff7ed" stroke="#b91c1c" stroke-width="2" rx="6"/>
+<text x="482.95" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="#991b1b">Core waste: eager dispatch overhead</text>
+<text x="482.95" y="260" text-anchor="middle" font-size="14" fill="#1f2937">5.84s (59% of wall) — hooks burned Dynamo recompile_limit</text>
+<line x1="1014.06" y1="183" x2="1014.06" y2="294" stroke="#b91c1c" stroke-width="2"/>
+<rect x="754.06" y="296" width="520" height="70" fill="#fff7ed" stroke="#b91c1c" stroke-width="2" rx="6"/>
+<text x="1014.06" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#991b1b">Unfused elementwise</text>
+<text x="1014.06" y="348" text-anchor="middle" font-size="14" fill="#1f2937">0.98s fragmented kernels (LN/GELU epilogue not fused)</text>
+<text x="28" y="388" font-size="13" font-weight="600" fill="#374151">Legend</text>
+<rect x="28.0" y="391" width="14" height="14" rx="2" fill="#dc2626"/>
+<text x="48.0" y="402" font-size="13" fill="#111827">CPU / launch / sync overhead  (5.84s, 59%)</text>
+<rect x="414.0" y="391" width="14" height="14" rx="2" fill="#e11d48"/>
+<text x="434.0" y="402" font-size="13" fill="#111827">Fragmented elementwise  (0.98s, 10%)</text>
+<rect x="800.0" y="391" width="14" height="14" rx="2" fill="#2563eb"/>
+<text x="820.0" y="402" font-size="13" fill="#111827">GEMM (hipBLASLt)  (2.04s, 21%)</text>
+<rect x="1186.0" y="391" width="14" height="14" rx="2" fill="#ea580c"/>
+<text x="1206.0" y="402" font-size="13" fill="#111827">Attention (aiter FMHA)  (0.75s, 8%)</text>
 </svg>
