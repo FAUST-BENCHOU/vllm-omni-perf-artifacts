@@ -1,0 +1,15 @@
+{
+  "eager": false,
+  "cache_backend": "cache_dit",
+  "cache_config": null,
+  "omit_steps": true,
+  "steps": null,
+  "runs": [
+    5.485596397891641,
+    5.080279906280339
+  ],
+  "median_s": 5.28293815208599,
+  "mean_s": 5.28293815208599,
+  "cache_log": [],
+  "backend": "TORCH_SDPA"
+}
